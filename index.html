@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Planner</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="title">Productivity Planner</h1>
+            <p class="subtitle">Your personal space to conquer tasks.</p>
+        </header>
+
+        <!-- Notification Permission -->
+        <div id="notification-banner" class="notification-banner hidden">
+            <p>Get reminders for your tasks!</p>
+            <button id="enable-notifications-btn" class="btn btn-secondary">Enable Notifications</button>
+        </div>
+
+        <!-- Add Task Form -->
+        <form id="add-task-form" class="add-task-form">
+            <input 
+                type="text" 
+                id="task-input"
+                placeholder="What's your next task?"
+                class="form-input"
+                required
+            >
+            <div class="reminder-wrapper">
+                 <label for="reminder-input" class="reminder-label">Set a reminder (optional):</label>
+                 <input type="datetime-local" id="reminder-input" class="form-input reminder-input">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+
+        <!-- Progress Visualization -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h2 class="section-title">Your Progress</h2>
+                <span id="progress-text" class="progress-label">0/0 Tasks</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Task Lists -->
+        <div class="task-lists-container">
+            <!-- Pending Tasks -->
+            <div class="task-list-wrapper">
+                <h3 class="section-title">To-Do</h3>
+                <ul id="pending-tasks-list" class="task-list">
+                    <li id="empty-pending-message" class="empty-message">No pending tasks. Great job!</li>
+                </ul>
+            </div>
+            <!-- Completed Tasks -->
+            <div class="task-list-wrapper">
+                <h3 class="section-title">Completed</h3>
+                <ul id="completed-tasks-list" class="task-list">
+                     <li id="empty-completed-message" class="empty-message">No tasks completed yet.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
